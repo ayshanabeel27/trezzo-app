@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/
 import { useAuth } from '../lib/AuthContext';
 import { FoodEmojiShower } from './FoodEmojiShower';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
-import { UtensilsCrossed } from 'lucide-react';
+import { UtensilsCrossed, Chrome } from 'lucide-react';
 
 export function Login() {
   const [email, setEmail] = useState('');
@@ -15,7 +15,7 @@ export function Login() {
   const [role, setRole] = useState<'user' | 'owner' | 'admin'>('user');
   const [showEmojis, setShowEmojis] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const { login, signup } = useAuth();
+  const { login, signup, loginWithGoogle } = useAuth();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,6 +40,19 @@ export function Login() {
       await signup(name, email, password, role);
     } catch (error) {
       console.error('Signup error:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    setIsLoading(true);
+    setShowEmojis(true);
+    
+    try {
+      await loginWithGoogle();
+    } catch (error) {
+      console.error('Google login error:', error);
     } finally {
       setIsLoading(false);
     }
@@ -126,6 +139,28 @@ export function Login() {
                   <Button type="submit" className="w-full h-9 text-sm" disabled={isLoading}>
                     {isLoading ? 'Logging in...' : 'Login'}
                   </Button>
+
+                  {/* Google Login Section */}
+                  <div className="relative my-4">
+                    <div className="absolute inset-0 flex items-center">
+                      <span className="w-full border-t" />
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                      <span className="bg-background px-2 text-muted-foreground">Or continue with</span>
+                    </div>
+                  </div>
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full"
+                    onClick={handleGoogleLogin}
+                    disabled={isLoading}
+                  >
+                    <Chrome className="mr-2 h-4 w-4" />
+                    Google
+                  </Button>
+
                   <p className="text-xs text-center text-muted-foreground mt-3">
                     Demo: Use any email/password with your chosen role
                   </p>
@@ -185,6 +220,27 @@ export function Login() {
                   </div>
                   <Button type="submit" className="w-full h-9 text-sm" disabled={isLoading}>
                     {isLoading ? 'Signing up...' : 'Sign Up'}
+                  </Button>
+
+                  {/* Google Signup Section */}
+                  <div className="relative my-4">
+                    <div className="absolute inset-0 flex items-center">
+                      <span className="w-full border-t" />
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                      <span className="bg-background px-2 text-muted-foreground">Or continue with</span>
+                    </div>
+                  </div>
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full"
+                    onClick={handleGoogleLogin}
+                    disabled={isLoading}
+                  >
+                    <Chrome className="mr-2 h-4 w-4" />
+                    Google
                   </Button>
                 </form>
               </TabsContent>
