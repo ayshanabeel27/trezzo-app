@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { MapPin, Filter, DollarSign, Star } from 'lucide-react';
 import { Badge } from './ui/badge';
+import { GoogleMapComponent } from './GoogleMap';
 
 interface RestaurantMapProps {
   restaurants: Restaurant[];
@@ -81,31 +82,11 @@ export function RestaurantMap({ restaurants, onRestaurantClick }: RestaurantMapP
           </div>
         )}
 
-        {/* Mock Google Map - Replace with actual Google Maps integration */}
-        <div className="relative h-64 bg-gray-200 rounded-lg overflow-hidden">
-          <div className="absolute inset-0 flex items-center justify-center text-gray-500">
-            <div className="text-center">
-              <MapPin className="w-12 h-12 mx-auto mb-2" />
-              <p>Google Maps Integration</p>
-              <p className="text-sm">Use Google Maps API to display real map</p>
-            </div>
-          </div>
-          
-          {/* Mock map markers */}
-          {filteredRestaurants.slice(0, 5).map((restaurant, index) => (
-            <div
-              key={restaurant.id}
-              className="absolute bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform"
-              style={{
-                top: `${20 + index * 15}%`,
-                left: `${30 + index * 10}%`,
-              }}
-              onClick={() => onRestaurantClick(restaurant)}
-            >
-              <MapPin className="w-5 h-5" />
-            </div>
-          ))}
-        </div>
+        {/* Google Maps Integration */}
+        <GoogleMapComponent
+          restaurants={filteredRestaurants}
+          onRestaurantClick={onRestaurantClick}
+        />
 
         {/* Restaurant list below map */}
         <div className="space-y-2">
